@@ -15,6 +15,37 @@
 //How to use set in cpp 
 //it is same as set but insertion is differnt it uses .insert() 
 //we can use find ,count ,erase ,size() 
+
+
+
+//Learning 
+//Today i learned new way to map non zero index to zero 
+//i can do suing boolean array by mappling i-l to 0 upto  i- (r-l+1) to n-1
+//new trick is without checking values if just bool[i] == 1 means increment end
+vector<bool> freq(upper-lower+1,0);
+vector<vector<int>> res;
+for(int i :nums)if(i<=upper && i>=lower) freq[i-lower] = 1;
+
+int n = upper-lower+1;
+int i = 0;
+while(i<n)
+{
+  if(!freq[i])
+  {   
+     int start = i ;
+     while(i<n && !freq[i])i++;
+     res.push_back({start+lower ,i+lower-1 );
+  }else
+  {
+    i++;
+}
+
+return res;
+  
+ // TC - O(n)
+ //SC - O(L-R)
+
+
 nums = [ 3,8,7];
 l = 1 ,r = 12;
 set <int> val ;
@@ -32,7 +63,7 @@ for(int i = 0 ;i < remain.size(); i++)
   int a = remain[i];
   int end = a ;
 //we are looking for consecutive elements;
-while(i+1 < remain.size() && remain[i+1] == remain[i])
+while(i+1 < remain.size() && remain[i+1] == 1+ remain[i])
 {
   i++;
   end = remain[i];
